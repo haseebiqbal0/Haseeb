@@ -658,6 +658,54 @@
       width: 7rem;
     }
 
+    /* Education timeline */
+    #education {
+      background:
+        radial-gradient(circle at 15% 50%, rgba(255, 46, 147, 0.07), transparent 24rem),
+        radial-gradient(circle at 85% 20%, rgba(255, 110, 199, 0.05), transparent 20rem);
+    }
+
+    .education-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .education-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(180deg, #ff2e93, #ff6ec7);
+      opacity: 0.8;
+    }
+
+    .education-card::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -90px;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 46, 147, 0.11), transparent 68%);
+      z-index: -1;
+      transition: transform 0.5s ease;
+    }
+
+    .education-card:hover::after {
+      transform: scale(1.18);
+    }
+
+    .education-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .education-number {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+    }
+
     /* Contact form */
     #contact-form input,
     #contact-form textarea {
@@ -1259,68 +1307,82 @@
   <!-- EDUCATION SECTION -->
   <section id="education" class="py-24 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
         <h2 class="text-xs font-bold uppercase tracking-widest text-sky-accent">
-          Academic & Professional Training
+          Academic Journey
         </h2>
         <h3 class="text-3xl sm:text-5xl font-extrabold text-white">
-          My <span class="text-gradient-sky-purple">Education</span>
+          Education & <span class="text-gradient-sky-purple">Training</span>
         </h3>
         <div class="w-20 h-1.5 bg-gradient-to-r from-sky-accent to-purple-glow mx-auto rounded-full"></div>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          A practical learning path focused on computer science, engineering, and professional web development.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="glass-card glass-card-hover p-6 sm:p-8 rounded-2xl border border-sky-accent/20">
-          <div class="flex items-start gap-4">
-            <div class="w-14 h-14 shrink-0 rounded-xl bg-sky-accent/10 flex items-center justify-center text-sky-accent text-2xl">
-              <i class="fa-solid fa-graduation-cap"></i>
+      <div class="relative max-w-5xl mx-auto">
+        <div class="hidden md:block absolute left-1/2 top-10 bottom-10 w-px bg-gradient-to-b from-sky-accent/70 via-purple-glow/30 to-transparent"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <article class="education-card glass-card glass-card-hover p-6 sm:p-7 rounded-2xl">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-sky-accent/10 border border-sky-accent/20 flex items-center justify-center text-sky-accent text-xl">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <span class="education-number font-bold text-slate-500">01</span>
             </div>
-            <div class="space-y-2">
-              <p class="text-xs font-bold uppercase tracking-widest text-sky-accent">Matriculation - Science</p>
-              
-              <p class="text-sm text-slate-400">A Grade</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-sky-accent mb-2">Matriculation</p>
+            <h4 class="text-xl font-bold text-white mb-2">Science Stream</h4>
+            <div class="flex items-center gap-2">
+              <span class="h-px w-8 bg-sky-accent/60"></span>
+              <p class="text-sm text-slate-300">A Grade</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="glass-card glass-card-hover p-6 sm:p-8 rounded-2xl border border-purple-glow/20">
-          <div class="flex items-start gap-4">
-            <div class="w-14 h-14 shrink-0 rounded-xl bg-purple-glow/10 flex items-center justify-center text-purple-glow text-2xl">
-              <i class="fa-solid fa-desktop"></i>
+          <article class="education-card glass-card glass-card-hover p-6 sm:p-7 rounded-2xl md:mt-10">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-purple-glow/10 border border-purple-glow/20 flex items-center justify-center text-purple-glow text-xl">
+                <i class="fa-solid fa-desktop"></i>
+              </div>
+              <span class="education-number font-bold text-slate-500">02</span>
             </div>
-            <div class="space-y-2">
-              <p class="text-xs font-bold uppercase tracking-widest text-purple-glow">Short Course</p>
-              <h4 class="text-lg font-bold text-white">PCIT</h4>
-              
+            <p class="text-xs font-bold uppercase tracking-widest text-purple-glow mb-2">Professional Short Course</p>
+            <h4 class="text-xl font-bold text-white mb-2">PCIT</h4>
+            <div class="flex items-center gap-2">
+              <span class="h-px w-8 bg-purple-glow/60"></span>
+              <p class="text-sm text-slate-300">Computer Information Technology</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="glass-card glass-card-hover p-6 sm:p-8 rounded-2xl border border-purple-glow/20">
-          <div class="flex items-start gap-4">
-            <div class="w-14 h-14 shrink-0 rounded-xl bg-purple-glow/10 flex items-center justify-center text-purple-glow text-2xl">
-              <i class="fa-solid fa-laptop-code"></i>
+          <article class="education-card glass-card glass-card-hover p-6 sm:p-7 rounded-2xl">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-purple-glow/10 border border-purple-glow/20 flex items-center justify-center text-purple-glow text-xl">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <span class="education-number font-bold text-slate-500">03</span>
             </div>
-            <div class="space-y-2">
-              <p class="text-xs font-bold uppercase tracking-widest text-purple-glow">3-Year Diploma</p>
-              <h4 class="text-lg font-bold text-white">DAE </h4>
-              <p class="text-sm text-slate-400">Diploma of Associate Engineer</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-purple-glow mb-2">3-Year Diploma</p>
+            <h4 class="text-xl font-bold text-white mb-2">DAE</h4>
+            <div class="flex items-center gap-2">
+              <span class="h-px w-8 bg-purple-glow/60"></span>
+              <p class="text-sm text-slate-300">Diploma of Associate Engineer</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="glass-card glass-card-hover p-6 sm:p-8 rounded-2xl border border-sky-accent/20">
-          <div class="flex items-start gap-4">
-            <div class="w-14 h-14 shrink-0 rounded-xl bg-sky-accent/10 flex items-center justify-center text-sky-accent text-2xl">
-              <i class="fa-solid fa-code"></i>
+          <article class="education-card glass-card glass-card-hover p-6 sm:p-7 rounded-2xl md:mt-10">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-sky-accent/10 border border-sky-accent/20 flex items-center justify-center text-sky-accent text-xl">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <span class="education-number font-bold text-slate-500">04</span>
             </div>
-            <div class="space-y-2">
-              <p class="text-xs font-bold uppercase tracking-widest text-sky-accent">6-Month Course</p>
-              <h4 class="text-lg font-bold text-white">Web Development & Web Design</h4>
-            
+            <p class="text-xs font-bold uppercase tracking-widest text-sky-accent mb-2">6-Month Specialization</p>
+            <h4 class="text-xl font-bold text-white mb-2">Web Development & Design</h4>
+            <div class="flex items-center gap-2">
+              <span class="h-px w-8 bg-sky-accent/60"></span>
+              <p class="text-sm text-slate-300">Frontend & Web Technologies</p>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </div>
   </section>
