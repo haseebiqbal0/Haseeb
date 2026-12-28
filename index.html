@@ -486,6 +486,21 @@
       transform-origin: left;
     }
 
+    #navbar div.space-x-8>a[data-section-link].is-active:not(.btn-3d) {
+      color: #ff6ec7;
+      text-shadow: 0 0 12px rgba(255, 46, 147, 0.45);
+    }
+
+    #navbar div.space-x-8>a[data-section-link].is-active:not(.btn-3d)::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    #navbar div.space-x-8>a[data-section-link].btn-3d.is-active,
+    #mobile-menu>a[data-section-link].btn-3d.is-active {
+      box-shadow: 0 0 0 3px rgba(255, 46, 147, 0.18), 0 12px 30px rgba(255, 46, 147, 0.35);
+    }
+
     #mobile-menu:not(.hidden) {
       animation: menuIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
@@ -503,6 +518,12 @@
 
     .mobile-nav-link:hover {
       transform: translateX(6px);
+    }
+
+    #mobile-menu>a[data-section-link].is-active:not(.btn-3d) {
+      color: #ff6ec7;
+      background: rgba(255, 46, 147, 0.1);
+      box-shadow: inset 2px 0 #ff2e93;
     }
 
     /* Buttons: shine sweep */
@@ -704,6 +725,53 @@
     .education-number {
       font-size: 0.68rem;
       letter-spacing: 0.18em;
+    }
+
+    .skill-card {
+      position: relative;
+      min-height: 11rem;
+      overflow: hidden;
+      border-color: rgba(255, 46, 147, 0.16);
+      background: linear-gradient(145deg, rgba(20, 12, 19, 0.82), rgba(7, 7, 7, 0.78));
+    }
+
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 18%;
+      width: 64%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 110, 199, 0.75), transparent);
+      opacity: 0.45;
+      transition: opacity 0.3s ease, width 0.3s ease, left 0.3s ease;
+    }
+
+    .skill-card:hover::before {
+      left: 8%;
+      width: 84%;
+      opacity: 1;
+    }
+
+    .skill-card .skill-icon {
+      width: 3.75rem;
+      height: 3.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .skill-category {
+      color: #a3a3a3;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    html.light-theme .skill-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 242, 248, 0.88));
+    }
+
+    html.light-theme .skill-category {
+      color: #66515f;
     }
 
     /* Contact form */
@@ -1070,17 +1138,17 @@
 
         <!-- Desktop Navigation Links -->
         <div class="hidden md:flex items-center space-x-8">
-          <a href="#home"
+          <a href="#home" data-section-link
             class="text-gray-300 hover:text-sky-accent font-medium transition-colors text-sm uppercase tracking-wider">Home</a>
-          <a href="#about"
+          <a href="#about" data-section-link
             class="text-gray-300 hover:text-sky-accent font-medium transition-colors text-sm uppercase tracking-wider">About</a>
-          <a href="#education"
+          <a href="#education" data-section-link
             class="text-gray-300 hover:text-sky-accent font-medium transition-colors text-sm uppercase tracking-wider">Education</a>
-          <a href="#skills"
+          <a href="#skills" data-section-link
             class="text-gray-300 hover:text-sky-accent font-medium transition-colors text-sm uppercase tracking-wider">Skills</a>
-          <a href="#projects"
+          <a href="#projects" data-section-link
             class="text-gray-300 hover:text-sky-accent font-medium transition-colors text-sm uppercase tracking-wider">Projects</a>
-          <a href="#contact" class="btn-3d px-6 py-2.5 text-sm uppercase tracking-wider">Contact</a>
+          <a href="#contact" data-section-link class="btn-3d px-6 py-2.5 text-sm uppercase tracking-wider">Contact</a>
         </div>
 
         <!-- Mobile Menu Button -->
@@ -1095,17 +1163,17 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-sky-accent/20 px-4 pt-4 pb-6 space-y-3">
-      <a href="#home"
+      <a href="#home" data-section-link
         class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-sky-accent hover:bg-slate-800/50">Home</a>
-      <a href="#about"
+      <a href="#about" data-section-link
         class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-sky-accent hover:bg-slate-800/50">About</a>
-      <a href="#education"
+      <a href="#education" data-section-link
         class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-sky-accent hover:bg-slate-800/50">Education</a>
-      <a href="#skills"
+      <a href="#skills" data-section-link
         class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-sky-accent hover:bg-slate-800/50">Skills</a>
-      <a href="#projects"
+      <a href="#projects" data-section-link
         class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-sky-accent hover:bg-slate-800/50">Projects</a>
-      <a href="#contact"
+      <a href="#contact" data-section-link
         class="mobile-nav-link block px-3 py-2 text-center rounded-md text-base font-medium btn-3d mt-4">Contact Me</a>
     </div>
   </nav>
@@ -1390,138 +1458,149 @@
   <!-- SKILLS SECTION -->
   <section id="skills" class="py-24 relative bg-slate-950/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
         <h2 class="text-xs font-bold uppercase tracking-widest text-purple-glow">
-          CORE TECH STACK
+          Tools of the Trade
         </h2>
         <h3 class="text-3xl sm:text-5xl font-extrabold text-white">
-          My Skills
+          Skills & <span class="text-gradient-sky-purple">Technologies</span>
         </h3>
-        <p class="text-slate-400 text-sm sm:text-base">
-          Proficient in UI/UX design, front-end development, full-stack tools,
-          social media branding, and office computer applications.
+        <div class="w-20 h-1.5 bg-gradient-to-r from-sky-accent to-purple-glow mx-auto rounded-full"></div>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          A versatile toolkit for building responsive interfaces, developing web applications, and handling everyday digital workflows.
         </p>
       </div>
 
-      <!-- Grid matching the dark rounded card layout from the reference image -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto">
         <!-- HTML 5 -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-brands fa-html5"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">HTML 5</span>
+          <span class="skill-category">Markup</span>
         </div>
 
         <!-- CSS 3 -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-brands fa-css3-alt"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">CSS 3</span>
+          <span class="skill-category">Styling</span>
         </div>
 
         <!-- JavaScript -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-yellow-400/10 flex items-center justify-center text-yellow-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-yellow-400/10 flex items-center justify-center text-yellow-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-brands fa-js"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">JavaScript</span>
+          <span class="skill-category">Scripting</span>
         </div>
 
         <!-- Bootstrap -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-brands fa-bootstrap"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">Bootstrap</span>
+          <span class="skill-category">UI Framework</span>
         </div>
 
         <!-- Tailwind CSS -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-sky-400/10 flex items-center justify-center text-sky-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-sky-400/10 flex items-center justify-center text-sky-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-solid fa-wind"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">Tailwind</span>
+          <span class="skill-category">CSS Framework</span>
         </div>
 
         <!-- jQuery -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-solid fa-code"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">jQuery</span>
+          <span class="skill-category">JavaScript Library</span>
         </div>
 
         <!-- PHP -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-brands fa-php"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">PHP</span>
+          <span class="skill-category">Backend</span>
         </div>
 
         <!-- Database -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-solid fa-database"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">Database</span>
+          <span class="skill-category">Data</span>
         </div>
         <!-- MS Word -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-500 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-500 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-solid fa-file-word"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">MS Word</span>
+          <span class="skill-category">Documents</span>
         </div>
 
         <!-- MS Excel -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-solid fa-file-excel"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">MS Excel</span>
+          <span class="skill-category">Spreadsheets</span>
         </div>
 
         <!-- PowerPoint -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-solid fa-file-powerpoint"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">PowerPoint</span>
+          <span class="skill-category">Presentations</span>
         </div>
 
         <!-- Computer Operator -->
         <div
-          class="glass-card p-6 rounded-2xl glass-card-hover border border-slate-800 flex flex-col items-center justify-center text-center space-y-3 group">
+          class="skill-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2.5 group">
           <div
-            class="w-16 h-16 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 text-4xl group-hover:scale-110 transition-transform duration-300">
+            class="skill-icon rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400 text-3xl group-hover:scale-110 transition-transform duration-300">
             <i class="fa-solid fa-desktop"></i>
           </div>
           <span class="text-sm font-semibold text-slate-200">Computer Operator</span>
+          <span class="skill-category">Computer Systems</span>
         </div>
       </div>
     </div>
@@ -2270,6 +2349,65 @@
         mobileMenu.classList.add("hidden");
       });
     });
+
+    // Keep the navbar highlight in sync with the section in view.
+    const sectionLinks = Array.from(
+      document.querySelectorAll("#navbar [data-section-link]"),
+    );
+    const navSections = Array.from(
+      new Map(
+        sectionLinks.map((link) => {
+          const section = document.querySelector(link.getAttribute("href"));
+          return [section ? section.id : "", section];
+        }),
+      ).values(),
+    ).filter(Boolean);
+    const navbar = document.getElementById("navbar");
+    let activeSectionFrame = 0;
+
+    function updateActiveSection() {
+      const marker =
+        window.scrollY + navbar.offsetHeight + window.innerHeight * 0.16;
+      let activeSection = navSections[0];
+
+      navSections.forEach((section) => {
+        if (section.getBoundingClientRect().top + window.scrollY <= marker) {
+          activeSection = section;
+        }
+      });
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        activeSection = navSections[navSections.length - 1];
+      }
+
+      sectionLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === `#${activeSection.id}`;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function scheduleActiveSectionUpdate() {
+      if (activeSectionFrame) return;
+      activeSectionFrame = window.requestAnimationFrame(() => {
+        activeSectionFrame = 0;
+        updateActiveSection();
+      });
+    }
+
+    window.addEventListener("scroll", scheduleActiveSectionUpdate, {
+      passive: true,
+    });
+    window.addEventListener("resize", scheduleActiveSectionUpdate);
+    window.addEventListener("hashchange", scheduleActiveSectionUpdate);
+    updateActiveSection();
 
     // Dynamic Typing Effect
     const roles = [
